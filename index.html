@@ -1275,5 +1275,10 @@ document.fonts&&document.fonts.ready?document.fonts.ready.then(()=>setTimeout(bo
 }
 </script>
 
+<script>
+/* 좌측 상단 로고(V) → 첫 화면 다시 보기 */
+document.querySelector('.nav .brand')?.addEventListener('click',e=>{e.preventDefault();const it=document.getElementById('intro');if(!it)return;
+ scrollTo(0,0);it.hidden=false;it.classList.remove('out','go');void it.offsetWidth;requestAnimationFrame(()=>it.classList.add('go'));try{it.focus({preventScroll:true})}catch(_){}});
+</script>
 </body>
 </html>
