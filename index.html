@@ -174,13 +174,13 @@ addEventListener('resize',()=>{clearTimeout(window._vbw);window._vbw=setTimeout(
 
 <!-- ===== NAV ===== -->
 <nav class="nav" aria-label="진행 단계">
-<a class="brand serif" href="#top" aria-label="Vision Board 2027"><canvas id="brandcv" aria-hidden="true"></canvas></a><span class="prog" aria-hidden="true"><i id="progbar"></i></span>
+<a class="brand serif" href="#top" aria-label="Vision Board 2027"><canvas id="brandcv" aria-hidden="true"></canvas><img id="brandv" src="letters/V1.png" alt="" aria-hidden="true"></a><span class="prog" aria-hidden="true"><i id="progbar"></i></span>
 <ol><li><a href="#photos" data-nav="photos"><span>01</span> Photos</a></li><li><a href="#words" data-nav="words"><span>02</span> Words</a></li><li><a href="#board" data-nav="board"><span>03</span> Board</a></li></ol>
 </nav>
 <style>
 .nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);padding:var(--s2) var(--gut);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .nav .brand{display:flex;align-items:center;flex:0 1 auto;min-width:0;font-size:22px;color:var(--ink);text-decoration:none}.nav .brand span{color:var(--red);font-style:italic}
-#brandcv{display:block;height:24px;width:auto;max-width:100%}@media(max-width:420px){#brandcv{height:19px}}
+#brandcv{display:block;height:24px;width:auto;max-width:100%}#brandv{display:none;height:28px;width:auto;transform:rotate(-4deg);filter:drop-shadow(0 1px 1.5px rgba(40,25,10,.25))}@media(max-width:600px){#brandcv{display:none}#brandv{display:block}}
 .nav ol{display:flex;gap:var(--s3);list-style:none;margin:0;padding:0}
 .nav a{color:var(--mu);text-decoration:none;font-size:13px;font-weight:600;display:inline-flex;align-items:center;min-height:44px;gap:6px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
 .nav a span{font-family:"Instrument Serif",serif;font-size:15px;font-weight:400}
