@@ -493,7 +493,7 @@ section[id]{scroll-margin-top:49px}
 @media(max-width:820px){.result .dlbar{display:flex;gap:8px}.result .dlbar .btn{flex:1}}
 /* 6차 반영 (12-22) */
 .result{padding-top:var(--s6)!important}
-#cv{height:min(calc(100svh - 49px - 176px),900px)!important}
+#cv{height:min(calc(100svh - 49px - 210px),900px)!important}
 .sl .cap,.sl .cap *{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif!important}
 .nav .brand,.nav .brand *{font-weight:500!important}
 .hsub{color:#8a8178!important}
@@ -944,7 +944,7 @@ window.vbScrollTo=function(y,dur){const se=document.scrollingElement||document.d
 /* 자석처럼 착: 손을 뗀 뒤 단계 시작 근처면 빠르게 붙임 */
 {let touching=false,tm;addEventListener('touchstart',()=>{touching=true;cancelAnimationFrame(window._vbt);window.vbScrolling=false},{passive:true});addEventListener('touchend',()=>{touching=false;arm()},{passive:true});
  addEventListener('wheel',()=>{cancelAnimationFrame(window._vbt);window.vbScrolling=false},{passive:true});
- const snap=()=>{if(touching||window.vbScrolling||document.body.classList.contains('fs-lock'))return;{const se=document.scrollingElement||document.documentElement;if(se.scrollTop<0||se.scrollTop+innerHeight>=se.scrollHeight-4)return}const intro=document.getElementById('intro');if(intro&&!intro.hidden)return;
+ const snap=()=>{if(touching||window.vbScrolling||document.body.classList.contains('fs-lock'))return;{const se=document.scrollingElement||document.documentElement,bd=document.getElementById('board');if(bd){const sv=document.getElementById('save'),t=Math.max(bd.getBoundingClientRect().top-49,sv?sv.getBoundingClientRect().bottom+16-innerHeight:-1e9);if(t<-2){window.vbScrollTo(se.scrollTop+t,Math.min(620,360+Math.abs(t)*.6));return}}}const intro=document.getElementById('intro');if(intro&&!intro.hidden)return;
   let best=null;const vh=innerHeight-49;{const hc=document.querySelector('.hcar'),ph=document.getElementById('photos');if(hc&&ph){const pd=ph.getBoundingClientRect().top-49;if(hc.getBoundingClientRect().bottom<=49+8&&pd>2){window.vbScrollTo((document.scrollingElement||document.documentElement).scrollTop+pd,Math.min(620,360+pd*.5));return}}}['photos','words','board'].forEach(id=>{const el=document.getElementById(id);if(!el)return;const d=el.getBoundingClientRect().top-49;const ok=(d>2&&d<=vh/3)||(d<-2&&d>=-Math.min(120,innerHeight*.16));if(ok&&(best==null||Math.abs(d)<Math.abs(best)))best=d});
   if(best!=null)window.vbScrollTo((document.scrollingElement||document.documentElement).scrollTop+best,Math.min(560,320+Math.abs(best)*.5))};
  const arm=()=>{clearTimeout(tm);tm=setTimeout(snap,110)};addEventListener('scroll',()=>{if(!window.vbScrolling)arm()},{passive:true})}
