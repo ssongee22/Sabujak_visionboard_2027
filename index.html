@@ -1299,5 +1299,29 @@ document.fonts&&document.fonts.ready?document.fonts.ready.then(()=>setTimeout(bo
 document.querySelector('.nav .brand')?.addEventListener('click',e=>{e.preventDefault();const it=document.getElementById('intro');if(!it)return;
  scrollTo(0,0);it.classList.add('reset');it.classList.remove('out','go','sand-on','no-sand');const sc=document.getElementById('sand');if(sc)sc.getContext('2d').clearRect(0,0,sc.width,sc.height);it.hidden=false;void it.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{it.classList.remove('reset');it.classList.add('go')}));try{it.focus({preventScroll:true})}catch(_){}});
 </script>
+<style>
+#inapp{position:fixed;left:12px;right:12px;top:calc(49px + env(safe-area-inset-top) + 10px);z-index:55;display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;background:rgba(246,241,232,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(42,39,36,.12);border-radius:12px;box-shadow:0 8px 24px -10px rgba(30,20,10,.35);font:500 13px/1.4 Pretendard,system-ui,sans-serif;color:#2a2724;transform:translateY(-8px);opacity:0;transition:opacity .3s ease,transform .3s ease}
+#inapp.on{opacity:1;transform:none}
+#inapp p{margin:0;flex:1;letter-spacing:-.01em;word-break:keep-all}
+#inapp b{font-weight:700}
+#inapp .go{flex:none;border:0;border-radius:999px;background:var(--red,#a9453a);color:#fff;font:600 12.5px/1 Pretendard,system-ui,sans-serif;padding:9px 12px;cursor:pointer}
+#inapp .x{flex:none;border:0;background:none;color:#8a8178;font-size:18px;line-height:1;padding:4px;cursor:pointer}
+@media(min-width:821px){#inapp{left:auto;right:24px;max-width:380px}}
+</style>
+<div id="inapp" hidden role="status"><p></p><button class="go" type="button" hidden>사파리로 열기</button><button class="x" type="button" aria-label="닫기">×</button></div>
+<script>
+/* 카톡·인스타 등 앱 안 브라우저 → 외부 브라우저 권장 */
+(()=>{const ua=navigator.userAgent||'',box=document.getElementById('inapp');if(!box)return;
+ const kakao=/KAKAOTALK/i.test(ua),insta=/Instagram/i.test(ua),fb=/FBAN|FBAV|FB_IAB/i.test(ua),naver=/NAVER\(inapp/i.test(ua),line=/\bLine\//i.test(ua),inApp=kakao||insta||fb||naver||line||/; wv\)/.test(ua);
+ if(!inApp)return;try{if(sessionStorage.getItem('vbInappX'))return}catch(_){}
+ const ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua),url=location.href.split('#')[0],P=box.querySelector('p'),go=box.querySelector('.go');
+ const name=ios?'사파리':'크롬';
+ P.innerHTML=`<b>${name}에서 열면</b> 사진 저장과 편집이 더 잘 돼요.`+(kakao?'':`<br>오른쪽 위 <b>···</b> → <b>${ios?'Safari로 열기':'다른 브라우저로 열기'}</b>`);
+ if(kakao){go.hidden=false;go.textContent=(ios?'사파리로':'크롬으로')+' 열기';go.onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)}}
+ else if(android){go.hidden=false;go.textContent='크롬으로 열기';go.onclick=()=>{location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
+ box.querySelector('.x').onclick=()=>{box.classList.remove('on');setTimeout(()=>box.hidden=true,300);try{sessionStorage.setItem('vbInappX','1')}catch(_){}};
+ const show=()=>{box.hidden=false;requestAnimationFrame(()=>box.classList.add('on'))};
+ const it=document.getElementById('intro');if(it&&!it.classList.contains('out')){new MutationObserver((m,o)=>{if(it.classList.contains('out')){o.disconnect();setTimeout(show,500)}}).observe(it,{attributes:true,attributeFilter:['class']})}else setTimeout(show,600)})();
+</script>
 </body>
 </html>
