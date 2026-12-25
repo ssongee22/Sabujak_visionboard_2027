@@ -1063,6 +1063,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent,#a9453a);out
 @media (hover:none){button:focus-visible,a:focus-visible{outline:none}}
 /* 보드: 사파리에서 소수점 폭 반올림으로 캔버스 바탕이 가장자리에 비치지 않게 */
 #cv{background:transparent!important}
+
+#intro.reset .ityp .ln{transition:none!important;opacity:0!important}
 </style>
 <div id="tune" role="dialog" aria-label="디자인 조절 패널"><div class="tnh" id="tuneH"><b>디자인 조절</b><span><button id="tuneMv" aria-label="패널 위치 바꾸기">⇅</button><button id="tuneMin" aria-label="접기">—</button><button id="tuneX" aria-label="닫기">✕</button></span></div>
 <div class="tnb">
@@ -1287,7 +1289,7 @@ document.fonts&&document.fonts.ready?document.fonts.ready.then(()=>setTimeout(bo
 <script>
 /* 좌측 상단 로고(V) → 첫 화면 다시 보기 */
 document.querySelector('.nav .brand')?.addEventListener('click',e=>{e.preventDefault();const it=document.getElementById('intro');if(!it)return;
- scrollTo(0,0);it.hidden=false;it.classList.remove('out','go');void it.offsetWidth;requestAnimationFrame(()=>it.classList.add('go'));try{it.focus({preventScroll:true})}catch(_){}});
+ scrollTo(0,0);it.classList.add('reset');it.classList.remove('out','go','sand-on','no-sand');const sc=document.getElementById('sand');if(sc)sc.getContext('2d').clearRect(0,0,sc.width,sc.height);it.hidden=false;void it.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{it.classList.remove('reset');it.classList.add('go')}));try{it.focus({preventScroll:true})}catch(_){}});
 </script>
 </body>
 </html>
