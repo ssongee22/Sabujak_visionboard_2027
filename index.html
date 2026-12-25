@@ -953,7 +953,7 @@ window.vbScrollTo=function(y,dur){const se=document.scrollingElement||document.d
 <script>
 {const v=document.getElementById('veil');let last='';
  const upd=()=>{const se=document.scrollingElement||document.documentElement,atEnd=innerHeight+se.scrollTop>=se.scrollHeight-8;const bt=document.getElementById('board');v.classList.toggle('off',atEnd||(bt&&bt.getBoundingClientRect().top<=90));
-  const y=innerHeight-20;const b=document.getElementById('board');const dark=b&&b.getBoundingClientRect().top<y;v.style.setProperty('--veil',dark?'#1e1c1a':'#e2dace');const io=document.getElementById('intro'),inI=io&&!io.classList.contains('out')&&getComputedStyle(io).visibility!=='hidden';const bc=inI?'#2b2a26':'#f6f1e8';if(window._vbBC!==bc){window._vbBC=bc;const it=document.getElementById('itint');if(it)it.classList.toggle('gone',!inI);const tc=document.getElementById('themec');if(tc)tc.content=bc}
+  const y=innerHeight-20;const b=document.getElementById('board');const dark=b&&b.getBoundingClientRect().top<y;v.style.setProperty('--veil',dark?'#1e1c1a':'#e2dace');const io=document.getElementById('intro'),inI=io&&!io.classList.contains('out')&&getComputedStyle(io).visibility!=='hidden';const bc=inI?'#2b2a26':'#f6f1e8';{const bb=document.getElementById('board'),rc=bb&&bb.getBoundingClientRect().top<innerHeight*.5?'#2a2724':'#f6f1e8';if(window._vbRC!==rc){window._vbRC=rc;document.documentElement.style.backgroundColor=rc}}if(window._vbBC!==bc){window._vbBC=bc;const it=document.getElementById('itint');if(it)it.classList.toggle('gone',!inI);const tc=document.getElementById('themec');if(tc)tc.content=bc}
   let act='';['photos','words','board'].forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=60+innerHeight*.12)act=id});
   if(act!==last){if(act){const el=document.getElementById(act);el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}last=act}};
  let rt;const rest=()=>{const hit=['photos','words'].some(id=>{const el=document.getElementById(id);return el&&Math.abs(el.getBoundingClientRect().top-49)<=14});v.classList.toggle('rest',hit)};
@@ -1011,6 +1011,9 @@ section.step{min-height:calc(100lvh - 49px + 56px)!important}
 
 /* 폰: 사파리 하단 바가 자체 블러를 쓰므로 페이지 하단 블러 레이어 제거 (색 덧칠 방지) */
 @media (hover:none),(pointer:coarse){#veil{display:none!important}}
+
+/* 맨 아래: 보드 배경이 끝까지 이어지게 */
+.result{padding-bottom:calc(var(--s12) + env(safe-area-inset-bottom))!important}
 </style>
 <div id="tune" role="dialog" aria-label="디자인 조절 패널"><div class="tnh" id="tuneH"><b>디자인 조절</b><span><button id="tuneMv" aria-label="패널 위치 바꾸기">⇅</button><button id="tuneMin" aria-label="접기">—</button><button id="tuneX" aria-label="닫기">✕</button></span></div>
 <div class="tnb">
