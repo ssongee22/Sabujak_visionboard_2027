@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="introbg">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
@@ -953,7 +953,7 @@ window.vbScrollTo=function(y,dur){const se=document.scrollingElement||document.d
 <script>
 {const v=document.getElementById('veil');let last='';
  const upd=()=>{const se=document.scrollingElement||document.documentElement,atEnd=innerHeight+se.scrollTop>=se.scrollHeight-8;const bt=document.getElementById('board');v.classList.toggle('off',atEnd||(bt&&bt.getBoundingClientRect().top<=90));
-  const y=innerHeight-20;const b=document.getElementById('board');const dark=b&&b.getBoundingClientRect().top<y;v.style.setProperty('--veil',dark?'#1e1c1a':'#e2dace');const io=document.getElementById('intro'),inI=io&&!io.classList.contains('out')&&getComputedStyle(io).visibility!=='hidden';const bc=inI?'#2b2a26':'#f6f1e8';if(window._vbBC!==bc){window._vbBC=bc;const it=document.getElementById('itint');if(it)it.classList.toggle('gone',!inI);const tc=document.getElementById('themec');if(tc)tc.content=bc}
+  const y=innerHeight-20;const b=document.getElementById('board');const dark=b&&b.getBoundingClientRect().top<y;v.style.setProperty('--veil',dark?'#1e1c1a':'#e2dace');const io=document.getElementById('intro'),inI=io&&!io.classList.contains('out')&&getComputedStyle(io).visibility!=='hidden';const bc=inI?'#2b2a26':'#f6f1e8';if(window._vbBC!==bc){window._vbBC=bc;document.documentElement.classList.toggle('introbg',inI);const it=document.getElementById('itint');if(it)it.classList.toggle('gone',!inI);const tc=document.getElementById('themec');if(tc)tc.content=bc}
   let act='';['photos','words','board'].forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=60+innerHeight*.12)act=id});
   if(act!==last){if(act){const el=document.getElementById(act);el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}last=act}};
  let rt;const rest=()=>{const hit=['photos','words'].some(id=>{const el=document.getElementById(id);return el&&Math.abs(el.getBoundingClientRect().top-49)<=14});v.classList.toggle('rest',hit)};
@@ -1029,6 +1029,10 @@ body{background:#f6f1e8!important}
 
 /* 맨 아래 당김(고무줄) 인터랙션 살리기: 위쪽 당김은 스크립트로만 막음 */
 html,body{overscroll-behavior-y:auto!important;overscroll-behavior:auto!important}
+
+/* 첫 화면 동안: 페이지 바탕 자체에 일출 사진을 깔아 사파리 상·하단 바 뒤까지 사진/사진 톤이 이어지게 */
+html.introbg{background:#2f2b25!important}
+html.introbg body{background:#2f2b25 url(own/intro.jpg) no-repeat center calc(-160px - (100lvh + 320px)*.03)/auto calc((100lvh + 320px)*1.06)!important}
 </style>
 <div id="tune" role="dialog" aria-label="디자인 조절 패널"><div class="tnh" id="tuneH"><b>디자인 조절</b><span><button id="tuneMv" aria-label="패널 위치 바꾸기">⇅</button><button id="tuneMin" aria-label="접기">—</button><button id="tuneX" aria-label="닫기">✕</button></span></div>
 <div class="tnb">
