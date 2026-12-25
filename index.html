@@ -127,7 +127,7 @@ window.vbSand=async function(){const it=document.getElementById('intro');if(!it|
 document.addEventListener('DOMContentLoaded',()=>{const it=document.getElementById('intro');if(!it)return;if(it.classList.contains('go'))window.vbSand();new MutationObserver(ms=>{if(it.classList.contains('go')&&ms.some(m=>!/(^|\s)go(\s|$)/.test(m.oldValue||'')))window.vbSand()}).observe(it,{attributes:true,attributeFilter:['class'],attributeOldValue:true})});
 addEventListener('resize',()=>{clearTimeout(window._vbw);window._vbw=setTimeout(window.vbWrite,150)});
 </script>
-<div id="itint" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;background-color:#2f2b25;z-index:61;pointer-events:none"></div><div id="btint" aria-hidden="true" style="position:fixed;bottom:0;left:0;right:0;height:3px;background-color:#0e0707;z-index:61;pointer-events:none"></div>
+<div id="itint" aria-hidden="true" style="position:fixed;top:0;left:0;right:0;height:3px;background-color:#2f2b25;z-index:61;pointer-events:none"></div>
 <div id="intro" role="button" tabindex="0" aria-label="I am made of memories. 시작하기">
 <div id="ibg" aria-hidden="true"></div>
 <div class="itop cap" aria-hidden="true"><span>Vision Board</span><span>Vol. 2027</span></div>
@@ -1016,7 +1016,7 @@ section.step{min-height:calc(100lvh - 49px + 56px)!important}
 @media (hover:none),(pointer:coarse){#veil{display:none!important}}
 
 /* 맨 아래: 보드 배경이 끝까지 이어지게 */
-.result{padding-bottom:calc(var(--s12) + env(safe-area-inset-bottom))!important}
+.result{padding-bottom:calc(var(--s12) + 110px + env(safe-area-inset-bottom))!important}
 
 /* 섹션 제목 대문자 */
 .sl .sh2>.s7{text-transform:uppercase}
