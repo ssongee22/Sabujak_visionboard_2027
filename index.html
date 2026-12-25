@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1d1916" id="themec">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sabujak_2027 Visionboard Maker</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -993,7 +993,8 @@ window.vbScrollTo=function(y,dur){const se=document.scrollingElement||document.d
 body.tune-picking{cursor:crosshair}body.tune-picking *:not(#tune *):hover{outline:1px solid rgba(169,68,58,.45)}
 
 /* iOS Safari 상·하단 바 색: 고정 요소 배경을 화면과 맞춤 */
-#intro{background-color:#1d1916!important}
+#intro{background-color:transparent!important;overflow:visible!important}
+#ibg{inset:-160px 0!important;background-position:center 58%!important}
 #veil.off,#veil.rest{visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .result .dlbar{position:static!important;background:none!important}
 #msg{grid-column:1/-1!important;writing-mode:horizontal-tb}
