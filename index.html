@@ -934,7 +934,7 @@ const samples=()=>Array.from({length:13},(_,k)=>{const c=SIMG[k]||sample(k);retu
 <script>
 /* iOS 구형 브라우저용: 맨 위에서 아래로 당길 때 빈 여백 생기지 않게 */
 {let y0=0;addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
- addEventListener('touchmove',e=>{if(e.touches.length!==1)return;const dy=e.touches[0].clientY-y0;if(dy<=0||(document.scrollingElement||document.documentElement).scrollTop>0)return;let el=e.target;while(el&&el!==document.body){if(el.scrollHeight>el.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowY)&&el.scrollTop>0)return;el=el.parentElement}if(e.cancelable)e.preventDefault()},{passive:false})}
+ addEventListener('touchmove',e=>{if(e.touches.length!==1)return;const dy=e.touches[0].clientY-y0;const se=document.scrollingElement||document.documentElement;const atTop=se.scrollTop<=0,atEnd=se.scrollTop+innerHeight>=se.scrollHeight-1;if(!((dy>0&&atTop)||(dy<0&&atEnd)))return;let el=e.target;while(el&&el!==document.body){if(el.scrollHeight>el.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowY)&&(dy>0?el.scrollTop>0:el.scrollTop+el.clientHeight<el.scrollHeight-1))return;el=el.parentElement}if(e.cancelable)e.preventDefault()},{passive:false})}
 </script>
 <script>
 window.vbScrolling=false;
@@ -1031,11 +1031,11 @@ html{background:#2a2724!important}
 body{background:#f6f1e8!important}
 
 /* 맨 아래 당김(고무줄) 인터랙션 살리기: 위쪽 당김은 스크립트로만 막음 */
-html,body{overscroll-behavior-y:auto!important;overscroll-behavior:auto!important}
+html,body{overscroll-behavior:none!important;overscroll-behavior-y:none!important}
 
 
 /* 맨 아래에서 당길 때 드러나는 영역도 보드 색으로 (그림자로 아래쪽 연장, 문서 길이는 그대로) */
-.result{clip-path:inset(0 -100vmax -100vh)!important;box-shadow:0 0 0 100vmax var(--char),0 100vh 0 0 var(--char)!important}
+
 
 /* 사파리 상·하단 바 색: 화면 끝에 닿은 고정 띠 색을 그 자리 콘텐츠 색과 같게 (첫 화면 사진 → 크림 → 보드) */
 #itint,#btint{transition:background-color .35s ease}
