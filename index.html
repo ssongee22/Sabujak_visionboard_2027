@@ -1307,6 +1307,12 @@ document.querySelector('.nav .brand')?.addEventListener('click',e=>{e.preventDef
 #inapp .go{flex:none;border:0;border-radius:999px;background:var(--red,#a9453a);color:#fff;font:600 12.5px/1 Pretendard,system-ui,sans-serif;padding:9px 12px;cursor:pointer}
 #inapp .x{flex:none;border:0;background:none;color:#8a8178;font-size:18px;line-height:1;padding:4px;cursor:pointer}
 @media(min-width:821px){#inapp{left:auto;right:24px;max-width:380px}}
+
+/* 외부 브라우저 안내: 작고 연하게 */
+#inapp{font:400 12px/1.45 Pretendard,system-ui,sans-serif!important;color:#7d746b!important;padding:9px 10px 9px 13px!important;background:rgba(246,241,232,.92)!important;border-color:rgba(42,39,36,.08)!important;box-shadow:0 6px 18px -12px rgba(30,20,10,.25)!important}
+#inapp b{font-weight:500!important;color:#5a524b}
+#inapp .go{background:transparent!important;color:#a9453a!important;border:1px solid rgba(169,69,58,.35)!important;font:500 11.5px/1 Pretendard,system-ui,sans-serif!important;padding:7px 10px!important}
+#inapp .x{font-size:16px!important;color:#aaa198!important}
 </style>
 <div id="inapp" hidden role="status"><p></p><button class="go" type="button" hidden>사파리로 열기</button><button class="x" type="button" aria-label="닫기">×</button></div>
 <script>
@@ -1316,7 +1322,7 @@ document.querySelector('.nav .brand')?.addEventListener('click',e=>{e.preventDef
  if(!inApp)return;try{if(sessionStorage.getItem('vbInappX'))return}catch(_){}
  const ios=/iPhone|iPad|iPod/i.test(ua),android=/Android/i.test(ua),url=location.href.split('#')[0],P=box.querySelector('p'),go=box.querySelector('.go');
  const name=ios?'사파리':'크롬';
- P.innerHTML=`<b>${name}에서 열면</b> 사진 저장과 편집이 더 잘 돼요.`+(kakao?'':`<br>오른쪽 위 <b>···</b> → <b>${ios?'Safari로 열기':'다른 브라우저로 열기'}</b>`);
+ P.innerHTML=`<b>${name}</b>에서 열면 저장이 더 잘 돼요.`+(kakao?'':`<br>오른쪽 위 <b>···</b> → <b>${ios?'Safari로 열기':'다른 브라우저로 열기'}</b>`);
  if(kakao){go.hidden=false;go.textContent=(ios?'사파리로':'크롬으로')+' 열기';go.onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(url)}}
  else if(android){go.hidden=false;go.textContent='크롬으로 열기';go.onclick=()=>{location.href='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'}}
  box.querySelector('.x').onclick=()=>{box.classList.remove('on');setTimeout(()=>box.hidden=true,300);try{sessionStorage.setItem('vbInappX','1')}catch(_){}};
