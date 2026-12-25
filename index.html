@@ -716,19 +716,24 @@ const rnd=()=>Math.floor(Math.random()*1e9);
 let M=null,TCc=null,TCs=-1;
 const TC=()=>{if(!TCc||TCs!==M.title.seed){TCc=buildTitle(M.title.seed);TCs=M.title.seed}return TCc};
 const titleBox=()=>{const t=TC(),k=M.title.sc||1,w=t.width*k,h=t.height*k;return{x:M.title.x-w/2,y:M.title.y-h/2,w,h}};
-function treeLayout(its,r){let best=null,bs=1e9;
+function treeLayout(its,r){const n=its.length,cand=[];
  const build=list=>{if(list.length===1)return{leaf:list[0],a:list[0].a};const k=1+Math.floor(r()*(list.length-1)),l=build(list.slice(0,k)),q=build(list.slice(k)),h=r()<.5;return{h,l,r:q,a:h?l.a+q.a:1/(1/l.a+1/q.a)}};
- const place=(n,x,y,w,h,out)=>{if(n.leaf){out.push({x,y,w,h,it:n.leaf});return}if(n.h){const w1=w*n.l.a/(n.l.a+n.r.a);place(n.l,x,y,w1,h,out);place(n.r,x+w1,y,w-w1,h,out)}else{const h1=h*(1/n.l.a)/(1/n.l.a+1/n.r.a);place(n.l,x,y,w,h1,out);place(n.r,x,y+h1,w,h-h1,out)}};
- for(let t=0;t<1500;t++){const out=[];place(build(shuffle(its,r)),0,0,W,H,out);let sum=0,mx=0,small=0,hero=0,big=0;
-  out.forEach(q=>{const ra=q.w/q.h,c=1-Math.min(ra/q.it.a,q.it.a/ra),ar=q.w*q.h/(W*H);sum+=c;mx=Math.max(mx,c);if(Math.min(q.w,q.h)<W*.19)small++;if(q.it.hero)hero=ar;big=Math.max(big,ar)});
-  const ars=out.filter(q=>!q.it.hero).map(q=>q.w*q.h),mean=ars.reduce((a,b)=>a+b,0)/Math.max(1,ars.length),cv=Math.sqrt(ars.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,ars.length))/(mean||1);
-  const score=sum/out.length+mx*.45+small*.1+cv*1.0+(its.length>3?Math.max(0,.14-hero)*2.5+(big-hero)*1.5:0);if(score<bs){bs=score;best=out}}
- return best}
+ const place=(nd,x,y,w,h,out)=>{if(nd.leaf){out.push({x,y,w,h,it:nd.leaf});return}if(nd.h){const w1=w*nd.l.a/(nd.l.a+nd.r.a);place(nd.l,x,y,w1,h,out);place(nd.r,x+w1,y,w-w1,h,out)}else{const h1=h*(1/nd.l.a)/(1/nd.l.a+1/nd.r.a);place(nd.l,x,y,w,h1,out);place(nd.r,x,y+h1,w,h-h1,out)}};
+ const T=Math.min(.32,Math.max(.14,1.8/(n+3)));
+ for(let t=0;t<1800;t++){const out=[];place(build(shuffle(its,r)),0,0,W,H,out);let sum=0,mx=0,small=0,hero=0;
+  out.forEach(q=>{const ra=q.w/q.h,c=1-Math.min(ra/q.it.a,q.it.a/ra);sum+=c;mx=Math.max(mx,c);if(Math.min(q.w,q.h)<W*.17)small++;if(q.it.hero)hero=q.w*q.h/(W*H)});
+  const ars=out.filter(q=>!q.it.hero).map(q=>q.w*q.h/(W*H)),big=Math.max(0,...ars),lo=Math.min(...ars),ratio=big/(lo||1e-6),mean=ars.reduce((a,b)=>a+b,0)/Math.max(1,ars.length),cv=Math.sqrt(ars.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,ars.length))/(mean||1);
+  let score=sum/out.length+mx*.45+small*.12;
+  if(n>3)score+=Math.abs(hero-T)*5+Math.max(0,T*.6-hero)*6+Math.max(0,big-hero)*5;
+  if(ars.length>2)score+=Math.max(0,1.8-ratio)*.35+Math.max(0,ratio-6)*.08+Math.max(0,.42-cv)*1.4+Math.max(0,cv-.8)*.6;
+  score+=r()*.03;cand.push({score,out})}
+ cand.sort((a,b)=>a.score-b.score);const top=cand.slice(0,4);return top[Math.floor(r()*top.length)].out}
 function layoutPhotos(r){const n=S.imgs.length;if(!n)return[];const its=S.imgs.map((o,i)=>({i,a:o.c.width/o.c.height,hero:n>3&&i===0}));
  const slots=treeLayout(its,r).map(q=>({x:q.x,y:q.y,w:q.w,h:q.h,img:q.it.i,big:q.it.hero,lift:null}));
 
  addDraw(slots,r);return slots}
-function addDraw(slots,r){slots.forEach(q=>{const a=q.w*q.h/(W*H),gr=1.07+(a<.07?.13:a<.13?.09:.05)+r()*.04,w=q.w*gr,h=q.h*gr,cx=q.x+q.w/2+(r()-.5)*q.w*.06,cy=q.y+q.h/2+(r()-.5)*q.h*.06;q.d={x:cx-w/2,y:cy-h/2,w,h}})}
+function addDraw(slots,r){slots.forEach(q=>{const a=q.w*q.h/(W*H),gr=1.07+(a<.07?.13:a<.13?.09:.05)+r()*.04,w=q.w*gr,h=q.h*gr,cx=q.x+q.w/2+(r()-.5)*q.w*.06,cy=q.y+q.h/2+(r()-.5)*q.h*.06;q.d={x:cx-w/2,y:cy-h/2,w,h}});fixEdges(slots)}
+function fixEdges(slots){const B=W*.012;slots.forEach(q=>{const d=q.d;if(!d)return;if(q.x<=2&&d.x>-B){d.w+=d.x+B;d.x=-B}if(q.y<=2&&d.y>-B){d.h+=d.y+B;d.y=-B}if(q.x+q.w>=W-2&&d.x+d.w<W+B)d.w=W+B-d.x;if(q.y+q.h>=H-2&&d.y+d.h<H+B)d.h=H+B-d.y})}
 const DR=q=>q.d||q;const byArea=(a,b)=>DR(b).w*DR(b).h-DR(a).w*DR(a).h;
 const boxOf=it=>{const k=it.sc||1,w=it.w*k,h=it.h*k;return{x:it.x-w/2,y:it.y-h/2,w,h}};
 function spot(w,h,i,r){const tb=titleBox(),occ=[tb,...M.items.map(boxOf)],fits=b=>!occ.some(o=>b.x<o.x+o.w+14&&b.x+b.w>o.x-14&&b.y<o.y+o.h+14&&b.y+b.h>o.y-14);let best=null;
@@ -823,6 +828,7 @@ $('ed').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==
 
 document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&sel&&sel!=='title'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();delSel()}else if(e.key==='Escape'){sel=null;selSlot=null;render()}});
 addEventListener('resize',()=>placeDel());
+$('board').addEventListener('pointerdown',e=>{if(e.target.closest('#wrap,button,a,input,textarea,.howto,#howto,#fsv'))return;if(sel||selSlot){sel=null;selSlot=null;render()}});
 
 // ---------- storage ----------
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const q=indexedDB.open('vb2027',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}));
@@ -925,7 +931,7 @@ const samples=()=>Array.from({length:13},(_,k)=>{const c=SIMG[k]||sample(k);retu
  try{await Promise.all([lettersReady,samplesReady,...['40px "Abril Fatface"','900 40px "Playfair Display"','italic 900 40px "Playfair Display"','40px "Nanum Pen Script"','700 40px Gaegu','700 40px "Gowun Batang"','900 40px "Noto Sans KR"','40px Galmuri11','700 40px Galmuri11'].map(f=>document.fonts.load(f,'가A2'))])}catch(e){}
  if(S.sample)S.imgs=samples();
  const introOut=()=>{const it=$('intro');if(!it.classList.contains('out')){it.classList.add('out');setTimeout(()=>{it.hidden=true},480)}};$('intro').addEventListener('click',introOut);$('intro').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();introOut()}});
- if(st&&st.M&&st.M.v===2&&st.M.slots&&st.M.slots.length===S.imgs.length&&st.M.slots.every(q=>q.img<S.imgs.length)){M=st.M;M.slots.forEach(q=>q.lift=null);if(M.slots.some(q=>!q.d))addDraw(M.slots,R(S.seed));TCc=null}else layoutAll();dirty=true;ui();render();
+ if(st&&st.M&&st.M.v===2&&st.M.slots&&st.M.slots.length===S.imgs.length&&st.M.slots.every(q=>q.img<S.imgs.length)){M=st.M;M.slots.forEach(q=>q.lift=null);if(M.slots.some(q=>!q.d))addDraw(M.slots,R(S.seed));fixEdges(M.slots);TCc=null}else layoutAll();dirty=true;ui();render();
  document.querySelectorAll('#intro .ph i').forEach((el,i)=>el.style.backgroundImage=`url(own/p${['03','07','12','05','00','06'][i%6]}.jpg)`);
 
  squeeze();window.vbWrite();$('intro').classList.add('go')})();
